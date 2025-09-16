@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Hi {{ input.name }}, here are your results</h2>
+<div class="row g-4 align-items-start">
+  <div class="col-lg-7">
+    <div class="card p-3 mb-3">
+      <h5 class="mb-2"><i class="bi bi-pie-chart-fill nav-accent"></i> Risk overview</h5>
+
+      <div class="stat-grid mb-2">
+        <div><div class="label">BMI</div><div class="value">{{ results.bmi }}</div></div>
+        <div><div class="label">Hypertension</div><div class="value text-capitalize">{{ results.hypertension.level }}</div></div>
+        <div><div class="label">Diabetes</div><div class="value text-capitalize">{{ results.diabetes.level }}</div></div>
+        <div><div class="label">Heart</div><div class="value text-capitalize">{{ results.heart.level }}</div></div>
+      </div>
+
+      <div class="mb-2">Hypertension <small class="text-muted">({{ results.hypertension.score }}%)</small>
+        <div class="progress"><div class="progress-bar" data-progress="{{ results.hypertension.score }}"></div></div>
+      </div>
+      <div class="mb-2">Diabetes <small class="text-muted">({{ results.diabetes.score }}%)</small>
+        <div class="progress"><div class="progress-bar" data-progress="{{ results.diabetes.score }}"></div></div>
+      </div>
+      <div class="mb-2">Obesity <small class="text-muted">({{ results.obesity.score }}%)</small>
+        <div class="progress"><div class="progress-bar" data-progress="{{ results.obesity.score }}"></div></div>
+      </div>
+      <div>Heart <small class="text-muted">({{ results.heart.score }}%)</small>
+        <div class="progress"><div class="progress-bar" data-progress="{{ results.heart.score }}"></div></div>
+      </div>
+    </div>
+
+    <div class="card p-3 mb-3">
+      <h5 class="mb-2"><i class="bi bi-egg-fried text-warning"></i> Diet plan</h5>
+      <ul class="clean">{% for item in plan.diet %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+
+    <div class="card p-3 mb-3">
+      <h5 class="mb-2"><i class="bi bi-activity text-danger"></i> Workout plan</h5>
+      <ul class="clean">{% for item in plan.workout %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+
+    <div class="card p-3">
+      <h5 class="mb-2"><i class="bi bi-lightbulb-fill text-success"></i> Tips</h5>
+      <ul class="clean">{% for item in plan.tips %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card p-3 mb-3 text-center">
+      <h5 class="mb-2"><i class="bi bi-heart-pulse"></i> Pulse Card</h5>
+      <img class="qr" src="{{ results and pulse.qr_url }}" alt="Pulse QR" />
+      <p class="mt-2 text-muted">Scan for quick emergency summary.</p>
+      <a class="btn btn-outline-primary" href="{{ url_for('pulsecard') }}"><i class="bi bi-qr-code me-1"></i> Open Pulse Card</a>
+    </div>
+
+    <div class="card p-3 text-center">
+      <h5 class="mb-2"><i class="bi bi-exclamation-octagon"></i> Emergency</h5>
+      <form method="post" action="{{ url_for('sos') }}">
+        <button class="btn btn-danger w-100" type="submit"><i class="bi bi-broadcast-pin me-1"></i> Trigger SOS (Demo)</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

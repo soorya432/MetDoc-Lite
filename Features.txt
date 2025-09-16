@@ -1,0 +1,7 @@
+Risk predictor (diabetes, BP, obesity, heart)
+
+Diet & workout generator
+
+SOS demo page
+
+Pulse QR Card

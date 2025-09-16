@@ -1,0 +1,4 @@
+Flask>=3.0
+qrcode[pil]
+Pillow>=10.0
+PySide6>=6.6

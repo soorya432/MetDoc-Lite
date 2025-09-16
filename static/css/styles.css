@@ -1,0 +1,231 @@
+/* ===== Met Doc Lite — reliable theming, crisp layout, no images ===== */
+
+/* Light is default */
+:root{
+  --bg:#f6f9ff; --surface:#ffffff; --ink:#0f172a; --muted:#5b6476;
+  --primary:#2563eb; --primary-2:#22c55e; --accent:#22c55e;
+  --danger:#ef4444; --warning:#f59e0b;
+  --shadow:0 12px 36px rgba(15,23,42,.08); --radius:20px;
+}
+/* Dark overrides */
+html[data-theme="dark"]{
+  --bg:#0b1220; --surface:#0f172a; --ink:#e7ecfb; --muted:#aab1c2;
+  --primary:#5aa2ff; --primary-2:#6fe3ff; --accent:#3ddc97;
+  --danger:#ff6b6b; --warning:#f6c177;
+  --shadow:0 16px 50px rgba(0,0,0,.45);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; color:var(--ink); background:var(--bg);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height:1.45; overflow-x:hidden;
+  transition: background-color .25s ease, color .25s ease;
+}
+.page{ max-width: 1140px; }
+
+/* BACKGROUND LAYERS */
+.bg-mesh, .bg-grid{ position:fixed; inset:0; pointer-events:none; z-index:-2 }
+.bg-mesh{
+  background:
+   radial-gradient(60% 60% at 20% 10%, color-mix(in oklab, var(--primary) 20%, transparent), transparent 60%),
+   radial-gradient(60% 60% at 85% 15%, color-mix(in oklab, var(--primary-2) 18%, transparent), transparent 60%),
+   radial-gradient(90% 70% at 50% 100%, color-mix(in oklab, var(--accent) 15%, transparent), transparent 70%);
+  filter: none;
+}
+html[data-theme="dark"] .bg-mesh{
+  background:
+   radial-gradient(60% 60% at 20% 10%, color-mix(in oklab, var(--primary) 30%, transparent), transparent 60%),
+   radial-gradient(60% 60% at 85% 15%, color-mix(in oklab, var(--primary-2) 28%, transparent), transparent 60%),
+   radial-gradient(90% 70% at 50% 100%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%),
+   linear-gradient(180deg, rgba(0,0,0,.25), transparent 40%);
+  filter: saturate(1.2) contrast(1.05);
+}
+.bg-grid{
+  z-index:-1;
+  background:
+    repeating-linear-gradient(90deg, color-mix(in oklab, var(--ink) 6%, transparent) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(180deg, color-mix(in oklab, var(--ink) 6%, transparent) 0 1px, transparent 1px 40px);
+  opacity:.25;
+}
+
+/* NAVBAR */
+.navbar{
+  background: color-mix(in oklab, var(--surface) 85%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+}
+.navbar-brand{ font-weight:800; letter-spacing:.2px }
+.nav-accent{ color: var(--primary); }
+
+/* HERO */
+.hero{
+  position:relative; overflow:hidden; border-radius: var(--radius);
+  box-shadow: var(--shadow); padding-block: clamp(2rem, 3vw, 3rem);
+  background:
+    linear-gradient(135deg, color-mix(in oklab, var(--primary) 28%, transparent) 0%, transparent 38%),
+    color-mix(in oklab, var(--surface) 92%, transparent);
+}
+.text-on-hero{ color: var(--ink) }
+.fw-800{ font-weight:800 }
+
+/* CHIPS */
+.chip{
+  display:inline-flex; align-items:center; gap:8px;
+  border-radius:999px; padding:.38rem .7rem; font-weight:600;
+  background: #fff; color:#111;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04), inset 0 0 0 1px rgba(0,0,0,.08);
+}
+html[data-theme="dark"] .chip{
+  background: color-mix(in oklab, var(--ink) 8%, transparent); color: var(--ink);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 12%, transparent);
+}
+
+/* CARDS */
+.card{ border:0; background:var(--surface); border-radius:var(--radius); box-shadow: var(--shadow) }
+.glass{
+  background: color-mix(in oklab, var(--surface) 70%, transparent);
+  backdrop-filter: saturate(1.05) blur(10px);
+  box-shadow: 0 8px 40px rgba(0,0,0,.12);
+}
+
+/* BUTTONS */
+.btn-primary{ background:var(--primary); border:0 }
+.btn-gradient{
+  background: linear-gradient(90deg, var(--primary), color-mix(in oklab, var(--primary-2) 70%, var(--primary)));
+  border:0;
+}
+.btn-gradient:hover{ filter: brightness(1.06) }
+
+/* STATS */
+.stat-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px }
+@media (max-width: 992px){ .stat-grid{ grid-template-columns:repeat(2,1fr) } }
+.stat{
+  background: color-mix(in oklab, var(--primary) 10%, var(--surface));
+  border-radius:16px; padding:12px; text-align:center
+}
+.stat .label{ font-size:.9rem; color: color-mix(in oklab, var(--ink) 70%, transparent) }
+.stat .value{ font-size:1.15rem; font-weight:800 }
+
+/* INPUTS */
+.form-label{ font-weight:600 }
+.form-control, .form-select{
+  border:1px solid color-mix(in oklab, var(--ink) 18%, transparent);
+  border-radius:12px; background: color-mix(in oklab, var(--surface) 98%, transparent); color: var(--ink);
+}
+.form-control:focus, .form-select:focus{
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 25%, transparent);
+}
+
+/* MISC */
+.footer-note{ color:var(--muted); font-size:.9rem }
+.icon-badge{
+  display:inline-flex; align-items:center; gap:8px;
+  background: color-mix(in oklab, var(--primary) 15%, var(--surface));
+  color: color-mix(in oklab, var(--ink) 85%, transparent);
+  border-radius:999px; padding:.35rem .7rem; font-weight:600
+}
+
+/* ---- Global text flip ---- */
+html[data-theme="dark"] body { color: #fff; }
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6,
+html[data-theme="dark"] p,
+html[data-theme="dark"] .form-label,
+html[data-theme="dark"] .navbar-brand,
+html[data-theme="dark"] .nav-link { color: #fff; }
+
+html[data-theme="dark"] .text-muted { color: rgba(255,255,255,.7) !important; }
+html[data-theme="dark"] .text-dark  { color: #fff !important; }
+
+/* ---- Toggle button variants (Bootstrap aware) ---- */
+html[data-theme="dark"] .btn-outline-secondary {
+  color:#fff; border-color: rgba(255,255,255,.35);
+}
+html[data-theme="dark"] .btn-outline-secondary:hover {
+  background: rgba(255,255,255,.1);
+}
+
+/* We swap this class on the button in JS */
+.btn-outline-light {
+  color:#fff;
+  border:1px solid rgba(255,255,255,.4);
+}
+.btn-outline-light:hover {
+  background: rgba(255,255,255,.1);
+}
+
+/* ---- Inputs, selects, placeholders ---- */
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .form-select{
+  color:#fff;
+  background: #0f1a33;
+  border-color: rgba(255,255,255,.25);
+}
+html[data-theme="dark"] .form-control::placeholder{
+  color: rgba(255,255,255,.55);
+}
+
+/* ---- Checkboxes & radios (“family history”, etc.) ---- */
+html[data-theme="dark"] .form-check-input{
+  background-color:#0f1a33;
+  border-color: rgba(255,255,255,.35);
+}
+html[data-theme="dark"] .form-check-input:checked{
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+html[data-theme="dark"] .form-check-label{
+  color:#fff;
+}
+
+/* ---- Chips on the hero ---- */
+html[data-theme="dark"] .chip{
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.15);
+}
+
+/* ---- GLOBAL text & links in dark mode (all pages) ---- */
+html[data-theme="dark"] a { color: #9ec3ff; }
+html[data-theme="dark"] a:hover { color: #c9ddff; }
+
+/* ---- Cards (result, pulsecard, sos) ---- */
+html[data-theme="dark"] .card {
+  background: #0f1a33;
+  color: #fff;
+  box-shadow: 0 8px 40px rgba(0,0,0,.35);
+}
+
+/* ---- Progress bars (result page) ---- */
+html[data-theme="dark"] .progress { background: rgba(255,255,255,.15); }
+html[data-theme="dark"] .progress-bar { background: var(--primary); }
+
+/* ---- Stat tiles (result feature strip) ---- */
+html[data-theme="dark"] .stat {
+  background: rgba(255,255,255,.07);
+  color: #fff;
+}
+html[data-theme="dark"] .stat .label { color: rgba(255,255,255,.8); }
+
+/* ---- Outline buttons (toggle, “Open Pulse Card”, Back buttons) ---- */
+html[data-theme="dark"] .btn-outline-primary {
+  color: #cfe0ff;
+  border-color: rgba(159,190,255,.6);
+}
+html[data-theme="dark"] .btn-outline-primary:hover {
+  background: rgba(159,190,255,.12);
+}
+
+/* ---- QR image (pulsecard & sos) gets a subtle frame to pop on dark bg ---- */
+.qr { display: inline-block; }
+html[data-theme="dark"] .qr {
+  outline: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 6px 24px rgba(0,0,0,.45);
+}
