@@ -1,0 +1,19 @@
+# Python and local tools
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.env
+.env.*
+!.env.example
+*.bak
+*.log
+.DS_Store
+Thumbs.db
+
+# Generated Pulse Cards
+/static/pulsecards/*.png
